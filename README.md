@@ -57,35 +57,17 @@ dataset/
 
 ### Step 2: Generate Masks
 
-Convert Pascal VOC polygon annotations into binary mask PNGs using `data/preprocessing.py`:
+`data/preprocessing.py` now runs directly (no CLI args).  
+Open the file and set these three paths in `main()`:
 
-```python
-from data.preprocessing import generate_voc_masks
+- `annotation_dir`
+- `leaf_output_dir`
+- `tray_output_dir`
 
-# Generate leaf masks
-generate_voc_masks(
-    annotation_dir="/path/to/annotations",
-    output_dir="/path/to/leaf_masks",
-    target="leaf"
-)
+Then run:
 
-# Generate tray masks
-generate_voc_masks(
-    annotation_dir="/path/to/annotations",
-    output_dir="/path/to/tray_masks",
-    target="tray"
-)
-```
-
-If your annotations are in COCO JSON format instead:
-
-```python
-from data.preprocessing import generate_coco_masks
-
-generate_coco_masks(
-    coco_json="/path/to/annotations.json",
-    output_dir="/path/to/masks"
-)
+```bash
+python data/preprocessing.py
 ```
 
 Each generated mask is a grayscale PNG where pixel value `1` = target object, `0` = background.

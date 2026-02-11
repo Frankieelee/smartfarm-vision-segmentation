@@ -8,8 +8,8 @@ project:
 device: "auto"  # auto / mps / cuda / cpu
 
 data:
-  image_path: ""          # path to training images
-  mask_path: ""           # path to tray masks (.png)
+  image_path: "/Users/frankielee/my-opencode-project/smartfarm-vision/segmentation/SF-Shangiku-top.v17i.voc/train"          # path to training images
+  mask_path: "/Users/frankielee/my-opencode-project/smartfarm-vision/segmentation/SF-Shangiku-top.v17i.voc/tray_mask"           # path to tray masks (.png)
   image_size: 224         # resize to 224x224
   augmentation:
     horizontal_flip: 0.5
@@ -18,7 +18,7 @@ data:
 training:
   batch_size: 16
   epochs: 300
-  learning_rate: 1e-4
+  learning_rate: 0.0001
   n_splits: 5
   save_interval: 10
   loss: "cross_entropy"   # cross_entropy / focal

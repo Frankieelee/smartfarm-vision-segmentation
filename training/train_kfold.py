@@ -112,8 +112,9 @@ def train_single_fold(fold, train_idx, val_idx, full_dataset, config,
     n_cls = config['model']['n_classes']
     model = UNet3Plus(n_cls=n_cls).to(device)
     criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.Adam(model.parameters(),
-                                 lr=config['training']['learning_rate'])
+    # YAML may parse scientific notation as string in some environments.
+    lr = float(config['training']['learning_rate'])
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
 
     log_dir = os.path.join(config['paths']['log_dir'], target_name,
                            f'fold{fold}', time.strftime("%Y%m%d-%H%M%S"))

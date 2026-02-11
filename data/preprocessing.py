@@ -1,6 +1,5 @@
-"""Unified mask generation tools for VOC and COCO annotation formats."""
+"""VOC mask generation tools."""
 import os
-import numpy as np
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw
 
@@ -67,28 +66,27 @@ def generate_voc_masks(annotation_dir, output_dir, target="leaf"):
         print(f"Generated mask: {save_path}")
 
 
-def generate_coco_masks(coco_json, output_dir):
-    """Convert COCO JSON annotations to grayscale mask PNGs."""
-    from pycocotools.coco import COCO
+def main():
+    """Run VOC mask generation directly from this file."""
+    # Edit these paths once, then run: python data/preprocessing.py
+    annotation_dir = "/Users/frankielee/my-opencode-project/smartfarm-vision/segmentation/SF-Shangiku-top.v17i.voc/train"
+    leaf_output_dir = "/Users/frankielee/my-opencode-project/smartfarm-vision/segmentation/SF-Shangiku-top.v17i.voc/leaf_mask"
+    tray_output_dir = "/Users/frankielee/my-opencode-project/smartfarm-vision/segmentation/SF-Shangiku-top.v17i.voc/tray_mask"
 
-    os.makedirs(output_dir, exist_ok=True)
-    coco = COCO(coco_json)
-    cat_ids = coco.getCatIds()
-    img_ids = coco.getImgIds()
+    if annotation_dir.startswith("/path/to"):
+        raise ValueError("Please set annotation_dir/leaf_output_dir/tray_output_dir in data/preprocessing.py")
 
-    for img_id in img_ids:
-        img_info = coco.loadImgs(img_id)[0]
-        file_name = img_info['file_name']
-        h, w = img_info['height'], img_info['width']
+    generate_voc_masks(
+        annotation_dir=annotation_dir,
+        output_dir=leaf_output_dir,
+        target="leaf",
+    )
+    generate_voc_masks(
+        annotation_dir=annotation_dir,
+        output_dir=tray_output_dir,
+        target="tray",
+    )
 
-        ann_ids = coco.getAnnIds(imgIds=img_id, catIds=cat_ids)
-        anns = coco.loadAnns(ann_ids)
 
-        mask = np.zeros((h, w), dtype=np.uint8)
-        for ann in anns:
-            m = coco.annToMask(ann)
-            mask[m == 1] = ann['category_id']
-
-        mask_img = Image.fromarray(mask)
-        mask_img.save(os.path.join(output_dir, file_name.replace('.jpg', '.png')))
-        print(f"Generated mask: {file_name}")
+if __name__ == "__main__":
+    main()

@@ -37,3 +37,6 @@ Thumbs.db
 # Misc
 .env
 *.log
+
+# dataset
+SF-Shangiku-top.v17i.voc/
