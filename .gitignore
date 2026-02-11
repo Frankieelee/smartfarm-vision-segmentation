@@ -1,0 +1,39 @@
+# Outputs
+outputs/
+!outputs/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Model weights
+*.pth
+*.h5
+*.ckpt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data (user-specific)
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+!scripts/
+
+# Misc
+.env
+*.log

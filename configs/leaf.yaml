@@ -1,0 +1,53 @@
+# Leaf segmentation config
+# Leaf model trains on ORIGINAL image size (no resize)
+
+project:
+  name: "smartfarm-segmentation"
+  seed: 42
+
+device: "auto"  # auto / mps / cuda / cpu
+
+data:
+  image_path: ""          # path to training images
+  mask_path: ""           # path to leaf masks (.png)
+  image_size: null        # null = use original size, no resize
+  augmentation:
+    horizontal_flip: 0.5
+    brightness_contrast: 0.2
+
+training:
+  batch_size: 4           # smaller batch due to full-resolution images
+  epochs: 300
+  learning_rate: 1e-4
+  n_splits: 5
+  save_interval: 10
+  loss: "cross_entropy"   # cross_entropy / focal
+  focal_gamma: 2.0
+  focal_alpha: [0.25, 0.75]
+
+model:
+  name: "efficient_unet3plus"
+  n_classes: 2
+  backbone: "efficientnet_b0"
+
+evaluation:
+  save_predictions: true
+  max_visualization_samples: 20
+  model_dir: "./outputs/logs/leaf"
+
+coverage:
+  tray_model_path: ""
+  leaf_model_path: ""
+  tray_input_size: 224
+  leaf_use_original: true
+  min_coverage: 0.02
+  seed_growth_iterations: 8
+  erosion_kernel_size: 2
+  save_visualization: true
+  base_path: ""
+
+paths:
+  output_dir: "./outputs"
+  log_dir: "./outputs/logs"
+  checkpoint_dir: "./outputs/checkpoints"
+  eval_dir: "./outputs/evaluation_results"

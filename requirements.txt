@@ -1,0 +1,15 @@
+# PyTorch (main model)
+torch
+torchvision
+albumentations
+scikit-learn
+opencv-python
+numpy
+scipy
+tensorboard
+tqdm
+pyyaml
+pycocotools
+
+# TensorFlow (ablation experiments)
+tensorflow
