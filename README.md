@@ -6,7 +6,6 @@ Crop segmentation and coverage rate analysis for smart farming. Uses EfficientUN
 
 ```
 segmentation/
-├── main.py                  # Unified CLI entry point
 ├── configs/
 │   ├── leaf.yaml            # Leaf model config (original image size, no resize)
 │   ├── tray.yaml            # Tray model config (resize to 224x224)
@@ -36,7 +35,7 @@ If you only need the main PyTorch model, you can skip installing `tensorflow`.
 
 The full pipeline is: **Prepare Data → Generate Masks → Configure → Train → Evaluate → Calculate Coverage**.
 
-All commands go through `main.py`. Leaf and tray use separate config files because they have different image sizing requirements:
+Leaf and tray use separate config files because they have different image sizing requirements:
 
 | Target | Config | Image Size | Batch Size |
 |--------|--------|------------|------------|
@@ -100,10 +99,10 @@ Train uses 5-Fold cross validation. Each target needs its own config:
 
 ```bash
 # Train leaf segmentation model (original image size)
-python main.py train --config configs/leaf.yaml --target leaf
+python training/train_kfold.py --config configs/leaf.yaml --target leaf
 
 # Train tray segmentation model (224x224)
-python main.py train --config configs/tray.yaml --target tray
+python training/train_kfold.py --config configs/tray.yaml --target tray
 ```
 
 Or use the shell shortcuts:
@@ -121,10 +120,10 @@ Evaluate the trained K-Fold models on the validation splits:
 
 ```bash
 # Evaluate leaf model
-python main.py evaluate --config configs/leaf.yaml --target leaf
+python training/evaluate_kfold.py --config configs/leaf.yaml --target leaf
 
 # Evaluate tray model
-python main.py evaluate --config configs/tray.yaml --target tray
+python training/evaluate_kfold.py --config configs/tray.yaml --target tray
 ```
 
 Or use the shell shortcuts:
@@ -154,10 +153,10 @@ Then run coverage calculation:
 
 ```bash
 # Single image — opens interactive visualization windows
-python main.py coverage --config configs/leaf.yaml --image /path/to/image.jpg
+python coverage/single_image.py --config configs/leaf.yaml --image /path/to/image.jpg
 
 # Batch processing — processes all images in a directory tree
-python main.py coverage --config configs/leaf.yaml --batch /path/to/base_dir
+python coverage/batch_process.py --config configs/leaf.yaml --path /path/to/base_dir
 ```
 
 **How coverage works:**
@@ -186,14 +185,37 @@ Each image gets a `.txt` file with the coverage rate and an optional `_mask.jpg`
 
 ### Ablation Experiments (Optional)
 
-Run TensorFlow-based ablation studies with UNet or UNet3+:
+Run TensorFlow-based ablation studies with UNet or UNet3+.
+Use separate configs for leaf and tray:
+
+- `configs/ablation_leaf.yaml`
+- `configs/ablation_tray.yaml`
 
 ```bash
-python main.py ablation --model UNet
-python main.py ablation --model "UNet3+"
+# Leaf ablation
+python ablation/train_kfold.py --config configs/ablation_leaf.yaml --model UNet
+python ablation/train_kfold.py --config configs/ablation_leaf.yaml --model "UNet3+"
+
+# Tray ablation
+python ablation/train_kfold.py --config configs/ablation_tray.yaml --model UNet
+python ablation/train_kfold.py --config configs/ablation_tray.yaml --model "UNet3+"
 ```
 
-Edit `configs/ablation.yaml` to set data paths before running.
+Edit each ablation config before running:
+- set `ablation.run_all_folds: true` to run all folds in one command
+- or keep `ablation.run_all_folds: false` and choose `ablation.fold_index`
+
+After training, run ablation evaluation separately:
+
+```bash
+# Leaf evaluation
+python ablation/evaluate_kfold.py --config configs/ablation_leaf.yaml --model UNet
+python ablation/evaluate_kfold.py --config configs/ablation_leaf.yaml --model "UNet3+"
+
+# Tray evaluation
+python ablation/evaluate_kfold.py --config configs/ablation_tray.yaml --model UNet
+python ablation/evaluate_kfold.py --config configs/ablation_tray.yaml --model "UNet3+"
+```
 
 ---
 

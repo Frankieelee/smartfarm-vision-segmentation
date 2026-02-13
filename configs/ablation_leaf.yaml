@@ -1,0 +1,15 @@
+# Ablation config for LEAF task (uses configs/leaf.yaml as base).
+base_config: "configs/leaf.yaml"
+
+ablation:
+  # false: run one fold via fold_index; true: run all folds in one command.
+  run_all_folds: false
+  fold_index: 1
+  # Used only when base_config has image_size: null.
+  fallback_image_size: 640
+  # Optional overrides; null = inherit from base_config training settings.
+  epochs: null
+  batch_size: null
+  learning_rate: null
+  # Keep leaf/tray outputs separated to avoid overwrite.
+  save_root: "./outputs/ablation_leaf"

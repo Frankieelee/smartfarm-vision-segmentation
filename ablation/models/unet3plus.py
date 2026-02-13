@@ -1,15 +1,5 @@
 import tensorflow as tf
 from tensorflow.keras.layers import Conv2D, GlobalMaxPool2D, Dense, Activation, GlobalAvgPool2D
-import yaml
-import os
-
-_config_path = os.path.join(os.path.dirname(__file__), '..', 'config.yml')
-with open(_config_path, 'r') as file:
-    yaml_data = yaml.safe_load(file)
-    Width = yaml_data['data']['image_width']
-    Height = yaml_data['data']['image_height']
-    Attention = yaml_data['models_detail']['Unet']['Attention']
-    Class_Num = len(yaml_data['data']['class_map'])
 
 
 def adaptive_max_pool2d(x, output_size):
@@ -50,7 +40,7 @@ def ResNetBlock(inputTensor, numFilters, kernelSize=3, residual_path=False):
     return x
 
 # Now defining Unet
-def Unet(input_shape=(Height, Width, 3), dropouts=0.2, numFilters=16):
+def Unet(input_shape=(224, 224, 3), dropouts=0.2, numFilters=16, class_num=2):
     img_input = tf.keras.layers.Input(shape=input_shape)
     # defining encoder Path
     e1 = ResNetBlock(img_input, numFilters * 1, kernelSize=3)
@@ -166,7 +156,7 @@ def Unet(input_shape=(Height, Width, 3), dropouts=0.2, numFilters=16):
     # sort_layer = adaptive_max_pool2d(sort_layer, [1, 1])
     # sort_layer = Activation('sigmoid')(sort_layer)
     #
-    output1 = tf.keras.layers.Conv2D(Class_Num, (3, 3), kernel_initializer='he_normal', padding='same')(d1)
+    output1 = tf.keras.layers.Conv2D(class_num, (3, 3), kernel_initializer='he_normal', padding='same')(d1)
     # output1 = tf.multiply(output1, sort_layer)
     # output2 = tf.keras.layers.Conv2D(1, (3, 3), kernel_initializer='he_normal', padding='same')(d2)
     # output2 = tf.keras.layers.Conv2DTranspose(1, (3, 3), strides=(2, 2), padding='same')(output2)

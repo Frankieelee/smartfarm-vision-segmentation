@@ -56,3 +56,13 @@ def run_single(config, image_path):
 
     cv2.destroyAllWindows()
     print("All visualizations complete.")
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Single image coverage calculation')
+    parser.add_argument('--config', required=True, help='Config with coverage model paths set')
+    parser.add_argument('--image', required=True, help='Single image path')
+    args = parser.parse_args()
+
+    cfg = load_config(args.config)
+    run_single(cfg, args.image)

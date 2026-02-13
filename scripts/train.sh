@@ -12,4 +12,4 @@ SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$SCRIPT_DIR"
 
 echo "Training ${TARGET} model with config: ${CONFIG}"
-python main.py train --config "$CONFIG" --target "$TARGET"
+python training/train_kfold.py --config "$CONFIG" --target "$TARGET"
